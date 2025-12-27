@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DENT AESTHETIC | Premium Dental Clinic</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      /* --- DENTAL PREMIUM CSS --- */
+      :root {
+        --primary: #008080; /* Premium Turkuaz */
+        --primary-dark: #005f5f;
+        --secondary: #2c3e50; /* Koyu Lacivert/Gri (Metinler) */
+        --silver: #f1f5f9; /* Gümüş/Gri Arkaplan */
+        --white: #ffffff;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        color: var(--secondary);
+        background-color: var(--white);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* TİPOGRAFİ */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+        color: var(--secondary);
+        font-weight: 600;
+      }
+
+      h1 {
+        font-weight: 700;
+      }
+
+      .section-title {
+        margin-bottom: 3rem;
+        position: relative;
+        padding-bottom: 1rem;
+        display: inline-block;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background-color: var(--primary);
+      }
+      .subtitle {
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      /* --- NAVBAR --- */
+      .navbar {
+        padding: 15px 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+      }
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--secondary) !important;
+        letter-spacing: -0.5px;
+      }
+      .navbar-brand span {
+        color: var(--primary);
+      }
+
+      .nav-link {
+        color: var(--secondary) !important;
+        font-weight: 500;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        padding: 0 15px !important;
+        transition: 0.3s;
+      }
+      .nav-link:hover {
+        color: var(--primary) !important;
+      }
+
+      .btn-appointment {
+        background-color: var(--primary);
+        color: white;
+        padding: 10px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: 0.3s;
+        border: 2px solid var(--primary);
+        box-shadow: 0 4px 15px rgba(0, 128, 128, 0.3);
+      }
+      .btn-appointment:hover {
+        background-color: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      section {
+        padding: 100px 0;
+        scroll-margin-top: 80px;
+      }
+
+      /* --- HERO SECTION --- */
+      #home {
+        padding: 0;
+        height: 95vh;
+        background: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.4)
+          ),
+          url("https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+      }
+      .hero-text-box {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 40px;
+        border-radius: 0 20px 20px 0;
+        border-left: 5px solid var(--primary);
+        backdrop-filter: blur(5px);
+        box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.05);
+      }
+      #home h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        color: var(--secondary);
+      }
+      #home p {
+        font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 2rem;
+      }
+
+      /* --- ÖZELLİKLER (ICONS) --- */
+      .feature-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+        text-align: center;
+        height: 100%;
+        border: 1px solid #f0f0f0;
+      }
+      .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+      }
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: #e0f2f1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        color: var(--primary);
+        font-size: 1.8rem;
+        transition: 0.3s;
+      }
+      .feature-card:hover .feature-icon {
+        background: var(--primary);
+        color: white;
+      }
+
+      /* --- TEDAVİLER (SERVICES) --- */
+      #treatments {
+        background-color: var(--silver);
+      }
+      .treatment-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: 0.3s;
+        height: 100%;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+      }
+      .treatment-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+      .treatment-img {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+      }
+      .treatment-body {
+        padding: 25px;
+      }
+      .treatment-link {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        margin-top: 15px;
+      }
+      .treatment-link:hover i {
+        margin-left: 10px;
+        transition: 0.3s;
+      }
+
+      /* --- TEAM --- */
+      .doctor-card {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .doctor-img-wrapper {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 5px solid white;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .doctor-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+      .doctor-card:hover .doctor-img {
+        transform: scale(1.1);
+      }
+
+      /* --- FAQ --- */
+      .accordion-button:not(.collapsed) {
+        background-color: #e0f2f1;
+        color: var(--primary-dark);
+      }
+      .accordion-button:focus {
+        box-shadow: none;
+        border-color: var(--primary);
+      }
+
+      /* --- CONTACT (FIXED FORM STYLES) --- */
+      #contact {
+        background-color: var(--secondary);
+        color: white;
+      }
+
+      /* Form Kutuları İÇİN ÖZEL DÜZELTME */
+      #contact .form-control,
+      #contact .form-select {
+        background-color: #ffffff !important; /* Bembeyaz arka plan */
+        border: 1px solid #ddd !important;
+        color: #333333 !important; /* Koyu gri yazı (Okunabilirlik için) */
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 500;
+      }
+
+      #contact .form-control:focus,
+      #contact .form-select:focus {
+        box-shadow: 0 0 0 4px rgba(0, 128, 128, 0.3) !important; /* Turkuaz parlama */
+        border-color: var(--primary) !important;
+      }
+
+      /* Placeholder Rengi */
+      #contact .form-control::placeholder {
+        color: #888888 !important;
+        opacity: 1;
+      }
+
+      /* Dropdown seçeneklerinin okunabilir olması için */
+      #contact option {
+        background-color: #ffffff;
+        color: #333333;
+      }
+
+      /* WHATSAPP FLOAT */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        background: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        transition: 0.3s;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        color: white;
+      }
+
+      @media (max-width: 991px) {
+        #home h1 {
+          font-size: 2.5rem;
+        }
+        .hero-text-box {
+          border-radius: 20px;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">DENT <span>AESTHETIC</span></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="fa-solid fa-bars"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">ANASAYFA</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">KLİNİK</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#treatments">TEDAVİLER</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#team">HEKİMLERİMİZ</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#faq">S.S.S</a></li>
+            <li class="nav-item ms-lg-3">
+              <a href="#contact" class="btn-appointment">RANDEVU AL</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home">
+      <div class="container" data-aos="fade-up">
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="hero-text-box">
+              <span class="subtitle">GÜLÜŞÜNÜZ, İMZANIZDIR</span>
+              <h1>Mükemmel Gülüşü<br />Tasarlıyoruz.</h1>
+              <p>
+                Son teknoloji cihazlar, ağrısız tedavi yöntemleri ve uzman
+                kadromuzla hayalinizdeki gülüşe kavuşun.
+              </p>
+              <div class="d-flex gap-3">
+                <a href="#contact" class="btn-appointment">Ücretsiz Muayene</a>
+                <a
+                  href="https://wa.me/905000000000"
+                  class="btn btn-outline-dark rounded-pill px-4 py-2 fw-bold"
+                  >WhatsApp Bilgi</a
+                >
+              </div>
+              <div class="mt-4 d-flex align-items-center gap-4">
+                <div>
+                  <i class="fa-solid fa-star text-warning"></i>
+                  <strong>4.9</strong> (500+ Yorum)
+                </div>
+                <div>
+                  <i class="fa-solid fa-user-doctor text-primary"></i>
+                  <strong>15+</strong> Yıl Tecrübe
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="subtitle">NEDEN BİZ?</span>
+          <h2 class="section-title">Ayrıcalıklı Diş Sağlığı</h2>
+          <p class="text-muted mx-auto" style="max-width: 600px">
+            Kliniğimizde sterilizasyon ve hasta konforu en üst seviyede
+            tutulmaktadır. Korkusuz bir diş hekimi deneyimi sunuyoruz.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-tooth"></i></div>
+              <h4>İmplant Tedavisi</h4>
+              <p class="text-muted small">
+                Ömür boyu garantili implant seçenekleri ile eksik dişlerinizi
+                doğal görünümle tamamlıyoruz.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <h4>Gülüş Tasarımı</h4>
+              <p class="text-muted small">
+                Hollywood Smile konsepti ile yüz hatlarınıza en uygun estetik
+                diş görünümünü tasarlıyoruz.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-microscope"></i>
+              </div>
+              <h4>Dijital Diş Hekimliği</h4>
+              <p class="text-muted small">
+                3D Tomografi ve ağız içi tarayıcılarla hatasız teşhis ve hızlı
+                tedavi süreçleri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="treatments">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="subtitle">UZMANLIKLARIMIZ</span>
+          <h2 class="section-title">Tedavi Seçenekleri</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="treatment-card">
+              <div
+                class="treatment-img"
+                style="background-image: url('images/zirkonyum.jpg')"
+              ></div>
+              <div class="treatment-body">
+                <h4>Estetik Zirkonyum</h4>
+                <p class="text-muted small">
+                  Işık geçirgenliği yüksek, doğal dişten ayırt edilemeyen
+                  kaplamalar.
+                </p>
+                <a href="#contact" class="treatment-link"
+                  >Bilgi Al <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="treatment-card">
+              <div
+                class="treatment-img"
+                style="background-image: url('images/diş\ beyazlatma.jpg')"
+              ></div>
+              <div class="treatment-body">
+                <h4>Diş Beyazlatma</h4>
+                <p class="text-muted small">
+                  Lazer teknolojisi ile tek seansta 3-4 ton daha beyaz dişler.
+                </p>
+                <a href="#contact" class="treatment-link"
+                  >Bilgi Al <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="treatment-card">
+              <div
+                class="treatment-img"
+                style="background-image: url('images/seffafplak.png')"
+              ></div>
+              <div class="treatment-body">
+                <h4>Şeffaf Plak (Telsiz)</h4>
+                <p class="text-muted small">
+                  Diş teli takmadan, görünmez plaklarla diş çapraşıklığı
+                  tedavisi.
+                </p>
+                <a href="#contact" class="treatment-link"
+                  >Bilgi Al <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="treatment-card">
+              <div
+                class="treatment-img"
+                style="background-image: url('images/kanal-tedavisi.jpg')"
+              ></div>
+              <div class="treatment-body">
+                <h4>Kanal Tedavisi</h4>
+                <p class="text-muted small">
+                  Ağrılı dişleri çekmek yerine mikroskop altında kurtarma
+                  işlemi.
+                </p>
+                <a href="#contact" class="treatment-link"
+                  >Bilgi Al <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+            <div class="treatment-card">
+              <div
+                class="treatment-img"
+                style="background-image: url('images/cocuk-dis.jpg')"
+              ></div>
+              <div class="treatment-body">
+                <h4>Çocuk Diş Hekimliği</h4>
+                <p class="text-muted small">
+                  Çocuklar için özel hazırlanmış odalarda korkusuz tedavi.
+                </p>
+                <a href="#contact" class="treatment-link"
+                  >Bilgi Al <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="500"
+          >
+            <div class="treatment-card">
+              <div
+                class="treatment-img"
+                style="background-image: url('images/dis-eti.jpg')"
+              ></div>
+              <div class="treatment-body">
+                <h4>Diş Eti Estetiği</h4>
+                <p class="text-muted small">
+                  Gülerken fazla görünen diş etlerinin lazer ile düzeltilmesi.
+                </p>
+                <a href="#contact" class="treatment-link"
+                  >Bilgi Al <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="subtitle">KADROMUZ</span>
+          <h2 class="section-title">Uzman Hekimlerimiz</h2>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-md-4 col-sm-6" data-aos="zoom-in">
+            <div class="doctor-card">
+              <div class="doctor-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Doctor"
+                  class="doctor-img"
+                />
+              </div>
+              <h5>Dt. Ahmet Yılmaz</h5>
+              <span>Çene Cerrahisi Uzmanı</span>
+            </div>
+          </div>
+          <div
+            class="col-md-4 col-sm-6"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+          >
+            <div class="doctor-card">
+              <div class="doctor-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Doctor"
+                  class="doctor-img"
+                />
+              </div>
+              <h5>Dt. Ayşe Demir</h5>
+              <span>Ortodonti Uzmanı</span>
+            </div>
+          </div>
+          <div
+            class="col-md-4 col-sm-6"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div class="doctor-card">
+              <div class="doctor-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Doctor"
+                  class="doctor-img"
+                />
+              </div>
+              <h5>Dt. Can Kaya</h5>
+              <span>Estetik Diş Hekimi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="background-color: #f8fafc">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5 mb-4" data-aos="fade-right">
+            <span class="subtitle">MERAK ETTİKLERİNİZ</span>
+            <h2>Sık Sorulan Sorular</h2>
+            <p class="text-muted">
+              Tedavi süreçleri hakkında en çok merak edilenleri cevapladık.
+            </p>
+          </div>
+          <div class="col-lg-7" data-aos="fade-left">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item border-0 mb-3 shadow-sm">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#c1"
+                  >
+                    İmplant tedavisi ağrılı mıdır?
+                  </button>
+                </h2>
+                <div
+                  id="c1"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body text-muted small">
+                    Hayır, işlem lokal anestezi altında yapıldığı için hiçbir
+                    ağrı hissetmezsiniz. Sonrasında hafif bir hassasiyet
+                    olabilir ancak ağrı kesicilerle kontrol altına alınır.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item border-0 mb-3 shadow-sm">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#c2"
+                  >
+                    Diş beyazlatma zararlı mıdır?
+                  </button>
+                </h2>
+                <div
+                  id="c2"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body text-muted small">
+                    Uzman hekim kontrolünde, kaliteli malzemelerle yapıldığında
+                    diş minessine hiçbir zararı yoktur.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item border-0 mb-3 shadow-sm">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#c3"
+                  >
+                    Zirkonyum kaplama ömrü ne kadardır?
+                  </button>
+                </h2>
+                <div
+                  id="c3"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body text-muted small">
+                    İyi bir ağız bakımı ile zirkonyum kaplamalar 15-20 yıl,
+                    hatta ömür boyu sorunsuz kullanılabilir.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+            <span class="subtitle text-info">İLETİŞİM</span>
+            <h2 class="text-white mb-4">Randevu Oluşturun</h2>
+            <p class="text-white-50 mb-5">
+              Ağrısız, estetik ve konforlu bir diş tedavisi için formu doldurun
+              veya bizi arayın.
+            </p>
+
+            <div class="d-flex mb-4 align-items-center">
+              <div class="bg-white text-primary rounded-circle p-3 me-3">
+                <i class="fa-solid fa-phone fa-lg"></i>
+              </div>
+              <div>
+                <h6 class="mb-0">Telefon</h6>
+                <small class="text-white-50">+90 (212) 000 00 00</small>
+              </div>
+            </div>
+
+            <div class="d-flex mb-4 align-items-center">
+              <div class="bg-white text-primary rounded-circle p-3 me-3">
+                <i class="fa-solid fa-location-dot fa-lg"></i>
+              </div>
+              <div>
+                <h6 class="mb-0">Adres</h6>
+                <small class="text-white-50"
+                  >Nişantaşı Mah. Valikonağı Cad.<br />Şişli / İstanbul</small
+                >
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <div class="bg-white text-primary rounded-circle p-3 me-3">
+                <i class="fa-solid fa-clock fa-lg"></i>
+              </div>
+              <div>
+                <h6 class="mb-0">Çalışma Saatleri</h6>
+                <small class="text-white-50">Pzt - Cmt: 09:00 - 19:00</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1" data-aos="fade-left">
+            <div
+              class="card bg-white bg-opacity-10 border-0 p-4 shadow-lg"
+              style="backdrop-filter: blur(5px)"
+            >
+              <form onsubmit="return false;">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="small text-white-50 mb-1">Ad Soyad</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Adınız Soyadınız"
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="small text-white-50 mb-1">Telefon</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      placeholder="05XX..."
+                    />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="small text-white-50 mb-1">Tedavi Türü</label>
+                  <select class="form-select">
+                    <option selected disabled>Seçiniz</option>
+                    <option>Muayene</option>
+                    <option>İmplant</option>
+                    <option>Diş Beyazlatma</option>
+                    <option>Ortodonti (Tel)</option>
+                    <option>Diğer</option>
+                  </select>
+                </div>
+                <div class="mb-4">
+                  <label class="small text-white-50 mb-1">Şikayetiniz</label>
+                  <textarea
+                    class="form-control"
+                    rows="3"
+                    placeholder="Kısaca belirtiniz..."
+                  ></textarea>
+                </div>
+                <button
+                  class="btn btn-light text-primary w-100 fw-bold py-3 rounded-3 shadow-sm"
+                  onclick="alert('Randevu Talebiniz Alındı! Asistanımız sizi arayacak.')"
+                >
+                  GÖNDER
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-5 bg-white border-top">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h4 class="mb-3" style="font-family: 'Montserrat'">
+              DENT AESTHETIC
+            </h4>
+            <p class="text-muted small">
+              Modern diş hekimliğinin tüm imkanlarını kullanarak, steril ortamda
+              estetik ve sağlıklı gülüşler tasarlıyoruz.
+            </p>
+          </div>
+          <div class="col-lg-2 offset-lg-1">
+            <h6 class="fw-bold mb-3">Kurumsal</h6>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-2">
+                <a href="#home" class="text-decoration-none text-muted"
+                  >Anasayfa</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#about" class="text-decoration-none text-muted"
+                  >Hakkımızda</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#team" class="text-decoration-none text-muted"
+                  >Hekimler</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="fw-bold mb-3">Tedaviler</h6>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-2">İmplant</li>
+              <li class="mb-2">Zirkonyum</li>
+              <li class="mb-2">Gülüş Tasarımı</li>
+              <li class="mb-2">Beyazlatma</li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="fw-bold mb-3">Sosyal Medya</h6>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-primary"
+                ><i class="fa-brands fa-instagram fa-xl"></i
+              ></a>
+              <a href="#" class="text-primary"
+                ><i class="fa-brands fa-facebook fa-xl"></i
+              ></a>
+              <a href="#" class="text-primary"
+                ><i class="fa-brands fa-youtube fa-xl"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4" />
+        <div class="text-center text-muted small">
+          &copy; 2025 Dent Aesthetic Clinic. Tüm Hakları Saklıdır.
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/905000000000" class="whatsapp-float" target="_blank">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100,
+      });
+
+      // Navbar Shadow Scroll
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+          document.querySelector(".navbar").style.boxShadow =
+            "0 5px 20px rgba(0,0,0,0.1)";
+        } else {
+          document.querySelector(".navbar").style.boxShadow =
+            "0 4px 20px rgba(0,0,0,0.05)";
+        }
+      });
+    </script>
+  </body>
+</html>
